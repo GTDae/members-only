@@ -1,0 +1,19 @@
+<%- include('partials/top') %>
+    <h1><%= title %></h1>
+    <%- include('partials/errors') %>
+    <form method="POST" action="/messages/new" class="form">
+      <div class="field">
+        <label for="title">Title</label>
+        <input id="title" name="title" type="text" required maxlength="100" value="<%= values.title ?? '' %>">
+      </div>
+      <div class="field">
+        <label for="body">Message</label>
+        <textarea id="body" name="body" rows="5" required maxlength="1000" aria-describedby="bodyHint"><%= values.body ?? '' %></textarea>
+        <p class="hint" id="bodyHint">Everyone can read it. Only members will see your name on it.</p>
+      </div>
+      <p class="actions">
+        <button type="submit">Post message</button>
+        <a href="/">Cancel</a>
+      </p>
+    </form>
+<%- include('partials/bottom') %>

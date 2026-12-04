@@ -1,0 +1,31 @@
+<%- include('partials/top') %>
+    <h1><%= title %></h1>
+    <% if (!currentUser) { %>
+      <p class="lede">Anyone can read the messages. Only members can see who wrote them. <a href="/sign-up">Sign up</a> or <a href="/log-in">log in</a>.</p>
+    <% } else if (!isMember) { %>
+      <p class="lede">You can write messages, but the authors stay hidden until you <a href="/join">join the club</a>.</p>
+    <% } %>
+
+    <% if (messages.length === 0) { %>
+      <p class="empty">No messages yet.</p>
+    <% } else { %>
+      <ul class="messages">
+        <% messages.forEach((message) => { %>
+          <li class="message">
+            <h2><%= message.title %></h2>
+            <p class="body"><%= message.body %></p>
+            <% if (isMember) { %>
+              <p class="meta">By <strong><%= message.author %></strong>, <time datetime="<%= message.createdAt.toISOString() %>"><%= formatDate(message.createdAt) %></time></p>
+            <% } else { %>
+              <p class="meta">Author hidden. Members only.</p>
+            <% } %>
+            <% if (currentUser && currentUser.isAdmin) { %>
+              <form method="POST" action="/messages/<%= message.id %>/delete">
+                <button type="submit" class="danger" aria-label="Delete the message <%= message.title %>">Delete</button>
+              </form>
+            <% } %>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+<%- include('partials/bottom') %>
