@@ -1,0 +1,20 @@
+<%- include('partials/top') %>
+    <h1><%= title %></h1>
+    <% if (done) { %>
+      <p><%= done %></p>
+      <p><a href="/">Back to the clubhouse</a></p>
+    <% } else { %>
+      <p class="lede"><%= intro %></p>
+      <%- include('partials/errors') %>
+      <form method="POST" action="<%= action %>" class="form">
+        <div class="field">
+          <label for="passcode">Passcode</label>
+          <input id="passcode" name="passcode" type="password" required autocomplete="off">
+        </div>
+        <p class="actions">
+          <button type="submit"><%= title %></button>
+          <a href="/">Not now</a>
+        </p>
+      </form>
+    <% } %>
+<%- include('partials/bottom') %>
