@@ -3,6 +3,8 @@
 A clubhouse built with Express, Passport and PostgreSQL for
 [The Odin Project](https://www.theodinproject.com/lessons/node-path-nodejs-members-only).
 
+![The clubhouse page listing three messages with their authors hidden](docs/screenshot.jpg)
+
 Anyone can read the messages. Only members can see who wrote each one, and
 when. Only admins can delete.
 
